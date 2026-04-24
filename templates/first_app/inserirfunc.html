@@ -1,0 +1,17 @@
+{% extends 'first_app/base.html' %}
+{% load bootstrap4 %}
+{% block bodyblock %}
+
+<form id='inserirfunc' method="post">
+
+    {% csrf_token %}
+    {% bootstrap_form form %}
+    {% buttons %}
+
+        <button type="submit" class='btn btn-primary btn-large'>Inserir funcionário na empresa</button>
+
+    {% endbuttons %}
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "first_app/base.html" %}
+
+{% block bodyblock %}
+
+    <p>Nome: <strong>{{ projeto.Nome|safe }}</strong></p>
+    <p>Departamento: <strong>{{ projeto.Num_dept|safe }}</strong></p>
+
+{% endblock %}

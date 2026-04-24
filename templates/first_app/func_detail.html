@@ -1,0 +1,16 @@
+{% extends "first_app/base.html" %}
+
+{% block bodyblock %}
+
+    <p>Primeiro Nome: <strong>{{ func.Pnome|safe }}</strong></p>
+    <p>Inicial do Nome do Meio: <strong>{{ func.Minicial|safe }}</strong></p>
+    <p>Último Nome: <strong>{{ func.Unome|safe }}</strong></p>
+    <p>Data de Nascimento: <strong>{{ func.DataNasc|safe }}</strong></p>
+    <p>Endereço: <strong>{{ func.Endereco|safe }}</strong></p>
+    <p>Salário: <strong>{{ func.Salario|safe }}</strong></p>
+    <p>CPF: <strong>{{ func.Cpf|safe }}</strong></p>
+    <p>Sexo: <strong>{{ func.Sexo|safe }}</strong></p>
+    <p>Departamento: <strong>{{ func.Num_dept|safe }}</strong></p>
+    <p>Supervisor: <strong>{{ func.Id_supervisor|safe }}</strong></p>
+
+{% endblock %}

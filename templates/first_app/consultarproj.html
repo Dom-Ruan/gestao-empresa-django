@@ -1,0 +1,56 @@
+{% extends 'first_app/base.html' %}
+{% load bootstrap4 %}
+{% block bodyblock %}
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col">
+            <p class="text-muted">Clique no projeto que deseja consultar</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="border-top-0 py-3 px-4 text-uppercase small font-weight-bold" style="width: 100%">Nome do Projeto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for proj in object_list %}
+                    <tr>
+                        <td class="p-0">
+                            <!-- O link ocupa toda a área da célula da tabela -->
+                            <a href="{% url 'resultadoproj' pk=proj.pk %}" class="d-block py-3 px-4 text-decoration-none text-dark transition-link">
+                                <i class="fas fa-folder-open mr-2 text-primary"></i>
+                                {{ proj.Nome }}
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td class="py-5 text-center text-muted">
+                            Nenhum projeto cadastrado no momento.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Efeito suave de transição na cor do texto */
+    .transition-link {
+        transition: all 0.2s ease-in-out;
+    }
+    /* Muda a cor e adiciona um recuo ao passar o mouse */
+    .transition-link:hover {
+        background-color: #f8f9fa;
+        color: #007bff !important;
+        padding-left: 30px !important;
+    }
+</style>
+{% endblock %}

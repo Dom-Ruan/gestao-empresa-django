@@ -1,0 +1,15 @@
+{% extends "first_app/base.html" %}
+
+{% block bodyblock %}
+<h3>Tem certeza que deseja deletar o departamento {{ object.Nome}}?</h3>
+
+
+<form method="post">
+    {% csrf_token %}
+    <input type="submit" value="Deletar" class='btn btn-danger btn-large'>
+    <a href="{% url 'index' %}"
+    class = 'btn btn-light btn-large'>Cancelar</a>
+
+</form>
+
+{% endblock %}
